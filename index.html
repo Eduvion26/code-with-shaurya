@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Code With Shaurya — learn coding, explore projects, and build your future.">
+<title>Code With Shaurya | Learn. Build. Grow.</title>
+<style>
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--orange:#ff7a1a;--orange2:#ffad42;--text:#f7f7f7;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.3px}.brand b{color:var(--orange)}.links{display:flex;gap:25px;color:#ddd;font-size:14px}.links a:hover{color:var(--orange)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 12px}
+.hero{padding:92px 0 78px;position:relative;overflow:hidden}.hero:after{content:"</>";position:absolute;right:4%;top:18px;font-size:clamp(130px,25vw,300px);font-weight:900;color:rgba(255,122,26,.055);pointer-events:none}.eyebrow{color:var(--orange2);font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.04;max-width:780px;margin:18px 0}.hero h1 span{color:var(--orange)}.hero p{max-width:620px;color:var(--muted);font-size:18px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 20px;border-radius:9px;font-weight:800;border:1px solid var(--orange);background:var(--orange);color:#111;transition:.2s}.btn.secondary{background:transparent;color:white;border-color:#454545}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px;max-width:650px}.stat{padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat strong{display:block;color:var(--orange);font-size:22px}.stat small{color:var(--muted)}
+section{padding:70px 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,40px);margin:4px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:23px;transition:.2s}.card:hover{border-color:#75401e;transform:translateY(-3px)}.icon{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;background:rgba(255,122,26,.13);color:var(--orange2);font-size:21px;font-weight:900}.card h3{margin:15px 0 6px}.card p{color:var(--muted);font-size:14px;margin:0}.tag{display:inline-block;color:var(--orange2);font-size:12px;border:1px solid #603719;padding:4px 8px;border-radius:30px;margin:13px 5px 0 0}
+.about{display:grid;grid-template-columns:1fr 1.2fr;gap:35px;align-items:center}.avatar{min-height:290px;border:1px solid #4a2a16;border-radius:18px;background:radial-gradient(circle at 50% 45%,#542b13,#17100c 55%,#111);display:grid;place-items:center;text-align:center}.about-copy p{color:var(--muted)}
+.project-card{min-height:190px;display:flex;flex-direction:column}.project-card .spacer{flex:1}
+.cta{background:linear-gradient(120deg,#241309,#14100d 65%,#171717);border:1px solid #583016;border-radius:18px;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{margin:0;font-size:clamp(25px,4vw,36px)}.cta p{color:var(--muted);margin:7px 0 0}
+form{display:grid;gap:12px;max-width:650px}input,textarea{width:100%;background:#111;border:1px solid #333;border-radius:9px;padding:13px;color:white;font:inherit}textarea{min-height:120px;resize:vertical}input:focus,textarea:focus{outline:1px solid var(--orange);border-color:var(--orange)}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+/* ===== New additions ===== */
+.btn svg,.yt svg{width:18px;height:18px;vertical-align:-3px;margin-right:8px;fill:currentColor}
+.btn.yt{background:transparent;border-color:var(--orange);color:var(--orange2)}.btn.yt:hover{background:var(--orange);color:#111}
+.btn.yt.sm{padding:8px 14px;font-size:13px}
+.sub-head{margin:46px 0 20px;display:flex;align-items:center;gap:12px}.sub-head h3{margin:0;font-size:24px}.sub-head:after{content:"";flex:1;height:1px;background:var(--line)}
+.status{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;border-radius:30px;border:1px solid #603719;color:var(--orange2);margin-top:12px;width:fit-content}.status.dev{background:rgba(255,122,26,.16);border-color:var(--orange);color:var(--orange)}
+.plinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px}.plinks a{color:var(--orange2);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:.2s}.plinks a:hover{color:var(--orange);transform:translateX(2px)}.plinks svg{width:16px;height:16px;fill:currentColor}.note{color:var(--muted);font-size:13px;margin-top:15px}
+.thumb{display:block;aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin-bottom:12px;background:#111;transition:.2s}.card:hover .thumb{border-color:var(--orange)}
+.reel h3{font-size:16px;margin:0 0 4px}.src{font-size:12px;color:var(--orange2);font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.empty{grid-column:1/-1;color:var(--muted);font-size:14px;border:1px dashed #3a3a3a;border-radius:12px;padding:20px;text-align:center}
+@media(max-width:760px){.links{display:none;position:absolute;top:72px;left:0;right:0;padding:18px 4%;background:#101010;border-bottom:1px solid var(--line);flex-direction:column;gap:14px}.links.open{display:flex}.menu{display:block}.hero{padding:70px 0 55px}.grid{grid-template-columns:1fr}.about{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.cta{align-items:flex-start;flex-direction:column}}
+@media(min-width:761px) and (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">CODE <b>WITH</b> SHAURYA<span style="color:var(--orange)">.</span></a>
+<button class="menu" aria-label="Toggle navigation" onclick="document.querySelector('.links').classList.toggle('open')">Menu ☰</button>
+<nav class="links"><a href="#about">About</a><a href="#learn">Learn Coding</a><a href="#projects">Projects</a><a href="#reels">Code Reels</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div class="eyebrow">Welcome to my coding space</div>
+<h1>Learn to code.<br><span>Build something</span> great.</h1>
+<p>Hey, I'm Shaurya. Explore coding basics, practical projects, and tech resources made to help you learn one step at a time.</p>
+<div class="actions"><a class="btn" href="#learn">Start Learning&nbsp; →</a><a class="btn secondary" href="#projects">Explore Projects</a><a class="btn yt" href="https://youtube.com/@code.with_shauryas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Subscribe on YouTube</a></div>
+<div class="stats"><div class="stat"><strong>LEARN</strong><small>Understand the basics</small></div><div class="stat"><strong>BUILD</strong><small>Create real projects</small></div><div class="stat"><strong>GROW</strong><small>Keep improving</small></div></div>
+</div></section>
+<section id="about"><div class="wrap about">
+<div class="avatar" style="overflow:hidden;position:relative;padding:18px;min-height:320px"><img src="shaurya-profile.jpg" alt="Shaurya" style="width:min(230px,75%);aspect-ratio:1;object-fit:cover;object-position:center 30%;border-radius:50%;border:4px solid #ff7a1a;box-shadow:0 0 35px #ff7a1a55"><div style="position:absolute;bottom:18px;left:10px;right:10px;text-align:center;font-weight:900;letter-spacing:2px;text-shadow:0 2px 10px #000">CODE WITH SHAURYA</div></div>
+<div class="about-copy"><div class="eyebrow">A little about me</div><h2>Hi, I'm Shaurya 👋</h2><p>Welcome to my corner of the internet! This website is where I share my coding journey, useful learning resources, and projects. Whether you're just starting out or exploring something new, let's learn and build together.</p><a class="btn secondary" href="#contact">Say Hello</a></div>
+</div></section>
+<section id="learn"><div class="wrap"><div class="section-head"><div class="eyebrow">Learning hub</div><h2>Choose what to learn</h2><p>Start with the foundations and keep practising.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">5</div><h3>HTML</h3><p>Learn how web pages are structured with elements, headings, links, and forms.</p><span class="tag">Web foundations</span><span class="tag">Beginner</span></article>
+<article class="card"><div class="icon">#</div><h3>CSS</h3><p>Style your pages with colours, layouts, responsive design, and simple animations.</p><span class="tag">Web design</span><span class="tag">Beginner</span></article>
+<article class="card"><div class="icon">JS</div><h3>JavaScript</h3><p>Make websites interactive with variables, functions, events, and useful logic.</p><span class="tag">Programming</span><span class="tag">Beginner</span></article>
+</div></div></section>
+<section id="projects"><div class="wrap"><div class="section-head"><div class="eyebrow">Made with code</div><h2>Featured projects</h2><p>A place to showcase experiments and things you build.</p></div>
+<div class="grid" id="featured"></div>
+<div class="sub-head"><h3>Upcoming Projects</h3></div>
+<div class="grid" id="upcoming"></div>
+</div></section>
+<section id="reels"><div class="wrap"><div class="section-head"><div class="eyebrow">Short &amp; sweet</div><h2>Code Reels</h2><p>Latest coding reels from YouTube and Instagram.</p></div>
+<div class="sub-head"><h3>YouTube</h3></div><div class="grid" id="ytGrid"><div class="empty">Loading videos…</div></div>
+<div class="sub-head"><h3>Instagram</h3></div><div class="grid" id="igGrid"><div class="empty">Loading reels…</div></div>
+<div class="sub-head"><h3>Source Code PDFs</h3></div><div class="grid" id="pdfGrid"><div class="empty">Loading PDFs…</div></div>
+</div></section>
+<section><div class="wrap"><div class="cta"><div><h2>Ready to learn and build?</h2><p>Follow the journey and let's grow together.</p></div><a class="btn" href="https://instagram.com/code.with_shaurya" target="_blank" rel="noopener">Follow on Instagram ↗</a></div></div></section>
+<section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let's connect</h2><p>Have an idea, question, or project suggestion? Send a message.</p></div>
+<form id="contactForm"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email"><textarea id="message" placeholder="Write your message..." required></textarea><button class="btn" type="submit">Prepare Message ↗</button><small style="color:var(--muted)">This opens your email app with the message.</small></form>
+</div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Code With Shaurya. All rights reserved.</span><a class="btn yt sm" href="https://youtube.com/@code.with_shauryas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Subscribe on YouTube</a><span>Made with curiosity &lt;/&gt;</span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('name').value;const em=document.getElementById('email').value;const m=document.getElementById('message').value;const body=`Name: ${n}%0D%0AEmail: ${em}%0D%0A%0D%0A${encodeURIComponent(m)}`;window.location.href=`mailto:shauryasinghal55@gmail.com?subject=${encodeURIComponent('Message for Code With Shaurya')}&body=${body}`;});
+
+/* ===== PROJECTS — add real URLs in live / github. Empty = link hidden. ===== */
+const PROJECTS={
+ featured:[
+  {icon:'01',title:'My First Website',desc:'A simple responsive website built with HTML and CSS.',live:'',github:''},
+  {icon:'02',title:'JavaScript Mini App',desc:'A small interactive app to practise JavaScript fundamentals.',live:'',github:''},
+  {icon:'03',title:'Creative Experiment',desc:'A space for new ideas, coding challenges, and future builds.',live:'',github:''}],
+ upcoming:[
+  {icon:'</>',title:'Portfolio Website',desc:'A personal website showcasing skills and projects.',status:'Planned',live:'',github:''},
+  {icon:'{ }',title:'JavaScript Tools',desc:'Useful mini tools built using JavaScript.',status:'In Development',live:'',github:''},
+  {icon:'>_',title:'Learning Platform',desc:'A beginner-friendly platform to learn coding.',status:'Planned',live:'',github:''}]};
+const IC={live:'<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v8H3V5h2z"/></svg>',gh:'<svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.8-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.7.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>'};
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const ok=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
+function link(href,html,label){const a=el('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=html+label;return a}
+function renderProjects(id,list,upcoming){const box=document.getElementById(id);list.forEach(p=>{
+ const c=el('article','card project-card');c.append(el('div','icon',p.icon),el('h3','',p.title),el('p','',p.desc));
+ if(p.status)c.append(el('span','status'+(p.status==='In Development'?' dev':''),p.status));
+ c.append(el('div','spacer'));
+ const has=ok(p.live)||ok(p.github);
+ if(has){const l=el('div','plinks');if(ok(p.live))l.append(link(p.live,IC.live,'Live Demo'));if(ok(p.github))l.append(link(p.github,IC.gh,'GitHub Repository'));c.append(l)}
+ else if(!upcoming)c.append(el('div','note','Links coming soon'));
+ box.append(c)})}
+renderProjects('featured',PROJECTS.featured,false);renderProjects('upcoming',PROJECTS.upcoming,true);
+
+/* ===== Reels & PDFs (served by /api/feed) ===== */
+async function feed(type){try{const r=await fetch('/api/feed?type='+type);if(!r.ok)throw 0;return await r.json()}catch(e){return{items:[],message:'Could not load right now.'}}}
+function fill(id,data,make,fallback){const g=document.getElementById(id);g.innerHTML='';
+ if(!data.items||!data.items.length){g.append(el('div','empty',data.message||fallback));return}
+ data.items.forEach(i=>g.append(make(i)))}
+function mediaCard(src,i){const a=el('a','card reel');if(ok(i.url)){a.href=i.url;a.target='_blank';a.rel='noopener noreferrer'}
+ if(ok(i.thumb)){const im=el('img','thumb');im.src=i.thumb;im.alt=i.title||'';im.loading='lazy';a.append(im)}
+ a.append(el('div','src',src),el('h3','',i.title||'Watch now'));return a}
+feed('youtube').then(d=>fill('ytGrid',d,i=>mediaCard('YouTube',i),'No videos found yet.'));
+feed('instagram').then(d=>fill('igGrid',d,i=>mediaCard('Instagram',i),'Instagram feed not connected yet. Follow on Instagram for the latest reels.'));
+feed('drive').then(d=>fill('pdfGrid',d,i=>{const c=el('article','card reel');c.append(el('div','icon','PDF'),el('h3','',i.title));c.lastChild.style.marginTop='14px';
+ const l=el('div','plinks');l.append(link(i.url,IC.live,'Open PDF'));c.append(l);return c},'No PDFs found yet.'));
+</script>
+</body></html>
