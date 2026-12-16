@@ -36,8 +36,29 @@ async function drive() {
   return { items: r.files.map(f => ({ title: f.name.replace(/\.pdf$/i, ''), url: 'https://drive.google.com/file/d/' + f.id + '/view' })) };
 }
 
+async function github() {
+  const u = process.env.GITHUB_USERNAME;
+  if (!u) return { items: [], message: 'Set GITHUB_USERNAME in Vercel.' };
+  const h = { 'User-Agent': 'code-with-shaurya', Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) h.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+  const r = await (await fetch('https://api.github.com/users/' + u + '/repos?per_page=100&sort=updated', { headers: h })).json();
+  if (!Array.isArray(r)) return { items: [] };
+  const items = r.filter(x => !x.fork && !x.archived && x.name.toLowerCase() !== u.toLowerCase() && !(x.topics || []).includes('hide')).map(x => {
+    const t = x.topics || [];
+    return {
+      icon: '</>',
+      title: x.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()),
+      desc: x.description || '',
+      live: /^https?:\/\//i.test(x.homepage || '') ? x.homepage : '',
+      github: x.html_url,
+      status: t.includes('in-development') ? 'In Development' : t.includes('planned') ? 'Planned' : ''
+    };
+  });
+  return { items };
+}
+
 module.exports = async (req, res) => {
-  const fn = { youtube, instagram, drive }[req.query.type];
+  const fn = { youtube, instagram, drive, github }[req.query.type];
   if (!fn) return res.status(400).json({ items: [], message: 'Invalid type' });
   try {
     res.setHeader('Cache-Control', 's-maxage=1800, stale-while-revalidate=3600');

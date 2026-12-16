@@ -1,0 +1,8 @@
+{
+  "featured": [],
+  "upcoming": [
+    {"icon":"</>","title":"Portfolio Website","desc":"A personal website showcasing skills and projects.","status":"Planned"},
+    {"icon":"{ }","title":"JavaScript Tools","desc":"Useful mini tools built using JavaScript.","status":"In Development"},
+    {"icon":">_","title":"Learning Platform","desc":"A beginner-friendly platform to learn coding.","status":"Planned"}
+  ]
+}

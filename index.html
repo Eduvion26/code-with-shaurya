@@ -62,14 +62,14 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="sub-head"><h3>Upcoming Projects</h3></div>
 <div class="grid" id="upcoming"></div>
 </div></section>
-<section id="reels"><div class="wrap"><div class="section-head"><div class="eyebrow">Short &amp; sweet</div><h2>Code Reels</h2><p>Latest coding reels from YouTube and Instagram.</p></div>
+<section id="reels"><div class="wrap"><div class="section-head"><div class="eyebrow">Short &amp; sweet</div><h2>Code Reels</h2><p>Latest coding reels from YouTube and Instagram, updated automatically.</p></div>
 <div class="sub-head"><h3>YouTube</h3></div><div class="grid" id="ytGrid"><div class="empty">Loading videos…</div></div>
 <div class="sub-head"><h3>Instagram</h3></div><div class="grid" id="igGrid"><div class="empty">Loading reels…</div></div>
 <div class="sub-head"><h3>Source Code PDFs</h3></div><div class="grid" id="pdfGrid"><div class="empty">Loading PDFs…</div></div>
 </div></section>
 <section><div class="wrap"><div class="cta"><div><h2>Ready to learn and build?</h2><p>Follow the journey and let's grow together.</p></div><a class="btn" href="https://instagram.com/code.with_shaurya" target="_blank" rel="noopener">Follow on Instagram ↗</a></div></div></section>
 <section id="contact"><div class="wrap"><div class="section-head"><div class="eyebrow">Get in touch</div><h2>Let's connect</h2><p>Have an idea, question, or project suggestion? Send a message.</p></div>
-<form id="contactForm"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email"><textarea id="message" placeholder="Write your message..." required></textarea><button class="btn" type="submit">Prepare Message ↗</button><small style="color:var(--muted)">This opens your email app with the message.</small></form>
+<form id="contactForm"><input id="name" placeholder="Your name" required><input id="email" type="email" placeholder="Your email (optional)"><textarea id="message" placeholder="Write your message..." required></textarea><button class="btn" type="submit">Prepare Message ↗</button><small style="color:var(--muted)">This opens your email app with the message.</small></form>
 </div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Code With Shaurya. All rights reserved.</span><a class="btn yt sm" href="https://youtube.com/@code.with_shauryas" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>Subscribe on YouTube</a><span>Made with curiosity &lt;/&gt;</span></div></footer>
@@ -78,16 +78,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.links').classList.remove('open')));
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const n=document.getElementById('name').value;const em=document.getElementById('email').value;const m=document.getElementById('message').value;const body=`Name: ${n}%0D%0AEmail: ${em}%0D%0A%0D%0A${encodeURIComponent(m)}`;window.location.href=`mailto:shauryasinghal55@gmail.com?subject=${encodeURIComponent('Message for Code With Shaurya')}&body=${body}`;});
 
-/* ===== PROJECTS — add real URLs in live / github. Empty = link hidden. ===== */
-const PROJECTS={
- featured:[
-  {icon:'01',title:'My First Website',desc:'A simple responsive website built with HTML and CSS.',live:'',github:''},
-  {icon:'02',title:'JavaScript Mini App',desc:'A small interactive app to practise JavaScript fundamentals.',live:'',github:''},
-  {icon:'03',title:'Creative Experiment',desc:'A space for new ideas, coding challenges, and future builds.',live:'',github:''}],
- upcoming:[
-  {icon:'</>',title:'Portfolio Website',desc:'A personal website showcasing skills and projects.',status:'Planned',live:'',github:''},
-  {icon:'{ }',title:'JavaScript Tools',desc:'Useful mini tools built using JavaScript.',status:'In Development',live:'',github:''},
-  {icon:'>_',title:'Learning Platform',desc:'A beginner-friendly platform to learn coding.',status:'Planned',live:'',github:''}]};
+/* ===== PROJECTS: auto from GitHub (/api/feed?type=github) + manual /projects.json ===== */
 const IC={live:'<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v8H3V5h2z"/></svg>',gh:'<svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.200 1.8 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.8-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.7.8 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.4.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg>'};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const ok=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
@@ -100,7 +91,16 @@ function renderProjects(id,list,upcoming){const box=document.getElementById(id);
  if(has){const l=el('div','plinks');if(ok(p.live))l.append(link(p.live,IC.live,'Live Demo'));if(ok(p.github))l.append(link(p.github,IC.gh,'GitHub Repository'));c.append(l)}
  else if(!upcoming)c.append(el('div','note','Links coming soon'));
  box.append(c)})}
-renderProjects('featured',PROJECTS.featured,false);renderProjects('upcoming',PROJECTS.upcoming,true);
+(async function(){
+ let man={featured:[],upcoming:[]},gh={items:[]};
+ try{man=await (await fetch('/projects.json')).json()}catch(e){}
+ try{gh=await (await fetch('/api/feed?type=github')).json()}catch(e){}
+ const g=gh.items||[];
+ const f=[...g.filter(p=>!p.status),...(man.featured||[])];
+ const u=[...g.filter(p=>p.status),...(man.upcoming||[])];
+ renderProjects('featured',f,false);renderProjects('upcoming',u,true);
+ if(!f.length)document.getElementById('featured').append(el('div','empty','Projects coming soon.'));
+})();
 
 /* ===== Reels & PDFs (served by /api/feed) ===== */
 async function feed(type){try{const r=await fetch('/api/feed?type='+type);if(!r.ok)throw 0;return await r.json()}catch(e){return{items:[],message:'Could not load right now.'}}}
