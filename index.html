@@ -97,7 +97,7 @@ function renderProjects(id,list,upcoming){const box=document.getElementById(id);
  try{gh=await (await fetch('/api/feed?type=github')).json()}catch(e){}
  const g=gh.items||[];
  const f=[...g.filter(p=>!p.status),...(man.featured||[])];
- const u=[...g.filter(p=>p.status),...(man.upcoming||[])];
+ const u=[...g.filter(p=>p.status),{title:'Shaurya Web Studio',desc:'A creative web studio for business websites, portfolios, learning platforms and custom projects.',icon:'✦',status:'In Development',live:'https://shaurya-web-studio-eduvion26s-projects.vercel.app',github:'https://github.com/Eduvion26/shaurya-web-studio'},...(man.upcoming||[])];
  renderProjects('featured',f,false);renderProjects('upcoming',u,true);
  if(!f.length)document.getElementById('featured').append(el('div','empty','Projects coming soon.'));
 })();
