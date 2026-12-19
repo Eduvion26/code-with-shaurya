@@ -87,8 +87,7 @@ function renderProjects(id,list,upcoming){const box=document.getElementById(id);
  const c=el('article','card project-card');if(ok(p.image)){const im=el('img','thumb');im.src=p.image;im.alt=p.title||'Project cover';im.loading='lazy';c.append(im)}c.append(el('div','icon',p.icon||'</>'),el('h3','',p.title),el('p','',p.desc));
  if(p.status)c.append(el('span','status'+(p.status==='In Development'?' dev':''),p.status));
  c.append(el('div','spacer'));
- const has=ok(p.live)||ok(p.github);
- if(has){const l=el('div','plinks');if(ok(p.live))l.append(link(p.live,IC.live,'Live Demo'));if(ok(p.github))l.append(link(p.github,IC.gh,'GitHub Repository'));c.append(l)}
+ if(ok(p.live)){const l=el('div','plinks');l.append(link(p.live,IC.live,'Live Demo'));c.append(l)}
  else if(!upcoming)c.append(el('div','note','Links coming soon'));
  box.append(c)})}
 (async function(){
