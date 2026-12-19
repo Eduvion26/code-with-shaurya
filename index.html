@@ -84,7 +84,7 @@ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const ok=u=>typeof u==='string'&&/^https?:\/\//i.test(u);
 function link(href,html,label){const a=el('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.innerHTML=html+label;return a}
 function renderProjects(id,list,upcoming){const box=document.getElementById(id);list.forEach(p=>{
- const c=el('article','card project-card');c.append(el('div','icon',p.icon),el('h3','',p.title),el('p','',p.desc));
+ const c=el('article','card project-card');if(ok(p.image)){const im=el('img','thumb');im.src=p.image;im.alt=p.title||'Project cover';im.loading='lazy';c.append(im)}c.append(el('div','icon',p.icon||'</>'),el('h3','',p.title),el('p','',p.desc));
  if(p.status)c.append(el('span','status'+(p.status==='In Development'?' dev':''),p.status));
  c.append(el('div','spacer'));
  const has=ok(p.live)||ok(p.github);
