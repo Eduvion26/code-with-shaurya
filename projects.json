@@ -6,6 +6,13 @@
       "desc": "A spooky chai-themed game. Play the game and test your courage!",
       "image": "https://raw.githubusercontent.com/Eduvion26/Ghost-Chai-ss/main/ghost-chai-cover.png",
       "live": "https://ghost-chais.vercel.app"
+    },
+    {
+      "icon": "🎲",
+      "title": "CWS Ludo",
+      "desc": "Classic Ludo with local pass-and-play for 2–4 players and a single-player mode against the computer.",
+      "image": "https://image.thum.io/get/width/1200/crop/800/noanimate/https://code-with-shauryas-wk3e.vercel.app/ludo/",
+      "live": "https://code-with-shauryas-wk3e.vercel.app/ludo/"
     }
   ],
   "upcoming": [
