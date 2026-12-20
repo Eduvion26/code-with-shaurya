@@ -32,16 +32,16 @@ function setupBoard(){
  const b=$('board');b.innerHTML='';
  const trackMap=new Map(route.map((p,i)=>[p.join(','),i]));
  const laneMap=new Map();for(const c of colors)lanes[c].forEach((p,i)=>laneMap.set(p.join(','),c+':'+i));
+ const yards=[{r:0,c:0,color:'red'},{r:0,c:9,color:'green'},{r:9,c:0,color:'blue'},{r:9,c:9,color:'yellow'}];
+ const yardCells=new Set();for(const y of yards)for(let rr=y.r;rr<y.r+6;rr++)for(let cc=y.c;cc<y.c+6;cc++)yardCells.add(rr+','+cc);
  for(let r=0;r<15;r++)for(let c=0;c<15;c++){
-  const key=r+','+c,cell=document.createElement('div');cell.className='cell';
-  if(r<6&&c<6){if(r===0&&c===0){cell.className='yard red';cell.innerHTML='<div class="yard-inner"><i class="home-dot" style="--c:var(--red)"></i><i class="home-dot" style="--c:var(--red)"></i><i class="home-dot" style="--c:var(--red)"></i><i class="home-dot" style="--c:var(--red)"></i></div>';}else cell.style.display='none'}
-  else if(r<6&&c>8){if(r===0&&c===9){cell.className='yard green';cell.innerHTML='<div class="yard-inner"><i class="home-dot" style="--c:var(--green)"></i><i class="home-dot" style="--c:var(--green)"></i><i class="home-dot" style="--c:var(--green)"></i><i class="home-dot" style="--c:var(--green)"></i></div>';}else cell.style.display='none'}
-  else if(r>8&&c<6){if(r===9&&c===0){cell.className='yard blue';cell.innerHTML='<div class="yard-inner"><i class="home-dot" style="--c:var(--blue)"></i><i class="home-dot" style="--c:var(--blue)"></i><i class="home-dot" style="--c:var(--blue)"></i><i class="home-dot" style="--c:var(--blue)"></i></div>';}else cell.style.display='none'}
-  else if(r>8&&c>8){if(r===9&&c===9){cell.className='yard yellow';cell.innerHTML='<div class="yard-inner"><i class="home-dot" style="--c:var(--yellow)"></i><i class="home-dot" style="--c:var(--yellow)"></i><i class="home-dot" style="--c:var(--yellow)"></i><i class="home-dot" style="--c:var(--yellow)"></i></div>';}else cell.style.display='none'}
-  else if(r>=6&&r<=8&&c>=6&&c<=8){cell.className='cell center';if(r===7&&c===7)cell.textContent='🏁'}
+  const key=r+','+c;
+  if(yardCells.has(key)){const y=yards.find(y=>y.r===r&&y.c===c);if(!y)continue;const cell=document.createElement('div');cell.className='cell yard '+y.color;cell.style.gridColumn=(c+1)+' / span 6';cell.style.gridRow=(r+1)+' / span 6';cell.innerHTML='<div class="yard-inner">'+Array.from({length:4},()=>'<i class="home-dot" style="--c:var(--'+y.color+')"></i>').join('')+'</div>';b.append(cell);continue;}
+  const cell=document.createElement('div');cell.className='cell';cell.style.gridColumn=String(c+1);cell.style.gridRow=String(r+1);
+  if(r>=6&&r<=8&&c>=6&&c<=8){cell.className='cell center';if(r===7&&c===7)cell.textContent='🏁'}
   else if(trackMap.has(key)){const i=trackMap.get(key);cell.className='cell track'+(safe.has(i)?' safe':'');if(i===0)cell.classList.add('red');if(i===13)cell.classList.add('green');if(i===26)cell.classList.add('yellow');if(i===39)cell.classList.add('blue')}
   else if(laneMap.has(key)){cell.className='cell track '+laneMap.get(key).split(':')[0]}
-  else cell.style.display='none';
+  else {cell.className='cell';cell.style.background='#f5f3eb'}
   b.append(cell);
  }
 }
@@ -57,7 +57,7 @@ function render(){
  const cells=[...$('board').children];state.players.forEach(pl=>pl.tokens.forEach((pos,ti)=>{const co=coordFor(pl.color,pos);if(!co)return;const idx=co[0]*15+co[1],btn=document.createElement('button');btn.className='token '+pl.color+(state.selected===ti&&pl===p?' selected':'');btn.textContent=ti+1;btn.title=names[pl.color]+' token '+(ti+1);btn.disabled=pl.cpu||state.finished;btn.addEventListener('click',()=>moveToken(ti));cells[idx].append(btn)}));
  if(state.rolled){const moves=allMoves(p,d);$('status').textContent=moves.length?'Choose a highlighted '+names[p.color]+' token to move.':(d===6?'No legal move. Six bonus turn!':'No legal move. Turn passes.')} 
 }
-function rollDice(){if(state.rolled||state.finished)return;const p=state.players[state.turn];const d=1+Math.floor(Math.random()*6);state.dice=d;state.rolled=true;state.selected=null;if(d===6)state.sixes++;else state.sixes=0;if(state.sixes>=3){state.sixes=0;state.rolled=false;state.dice=null;nextTurn('Three sixes in a row — turn forfeited.');return}const moves=allMoves(p,d);render();if(!moves.length){if(d===6){$('status').textContent='No legal move, but you rolled a six — roll again!';}else setTimeout(()=>nextTurn('No legal move. Turn passes.'),700)}else if(p.cpu)setTimeout(cpuTurn,650)}
+function rollDice(){if(state.rolled||state.finished)return;const p=state.players[state.turn];const d=1+Math.floor(Math.random()*6);state.dice=d;state.rolled=true;state.selected=null;if(d===6)state.sixes++;else state.sixes=0;if(state.sixes>=3){state.sixes=0;state.rolled=false;state.dice=null;nextTurn('Three sixes in a row — turn forfeited.');return}const moves=allMoves(p,d);render();if(!moves.length){if(d===6){state.rolled=false;state.dice=null;$('status').textContent='No legal move, but you rolled a six — roll again!';render();if(p.cpu)setTimeout(cpuTurn,650)}else setTimeout(()=>nextTurn('No legal move. Turn passes.'),700)}else if(p.cpu)setTimeout(cpuTurn,650)}
 function moveToken(ti){const p=state.players[state.turn];if(!state.rolled||p.cpu||!allMoves(p,state.dice).includes(ti))return;applyMove(ti)}
 function applyMove(ti){const p=state.players[state.turn],d=state.dice,old=p.tokens[ti];p.tokens[ti]=old===-1?0:old+d;const pos=p.tokens[ti];let captured=0;if(pos>=0&&pos<52){const idx=absIndex(p.color,pos);if(!safe.has(idx)){state.players.forEach(op=>{if(op===p)return;op.tokens=op.tokens.map(x=>{if(x>=0&&x<52&&absIndex(op.color,x)===idx){captured++;return-1}return x})})}}
  const won=p.tokens.every(x=>x===57);state.rolled=false;state.selected=null;const extra=d===6;state.dice=null;if(won){state.finished=true;$('status').innerHTML='<span class="win">🏆 '+names[p.color]+' wins the game!</span>';render();$('status').innerHTML='<span class="win">🏆 '+names[p.color]+' wins the game!</span>';return}
