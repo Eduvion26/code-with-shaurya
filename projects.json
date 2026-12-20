@@ -6,12 +6,6 @@
       "desc": "A spooky chai-themed game. Play the game and test your courage!",
       "image": "https://raw.githubusercontent.com/Eduvion26/Ghost-Chai-ss/main/ghost-chai-cover.png",
       "live": "https://ghost-chais.vercel.app"
-    },
-    {
-      "icon": "🎈",
-      "title": "Balloon Shooting",
-      "desc": "A fun arcade game — pop the floating balloons and beat your score.",
-      "live": "https://balloon-shooting-alpha.vercel.app/"
     }
   ],
   "upcoming": [
