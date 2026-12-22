@@ -6,6 +6,13 @@
       "desc": "A spooky chai-themed game. Play the game and test your courage!",
       "image": "https://raw.githubusercontent.com/Eduvion26/Ghost-Chai-ss/main/ghost-chai-cover.png",
       "live": "https://ghost-chais.vercel.app"
+    },
+    {
+      "icon": "🚗",
+      "title": "CWS Car Drive",
+      "desc": "Drive, explore and enjoy a realistic 3D car driving experience.",
+      "image": "https://raw.githubusercontent.com/Eduvion26/cws-car-drive/main/cws-car-drive-cover.png",
+      "live": "https://cws-car-drive.vercel.app"
     }
   ],
   "upcoming": [
